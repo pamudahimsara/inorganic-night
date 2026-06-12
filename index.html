@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>රසායනාගාරය · Inorganic Night '25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080b14; --surface:#0e1320; --panel:#141b2d; --panel2:#1a2340;
+  --border:#1f2d4a; --border2:#2a3d5e;
+  --gold:#c9a227; --gold-dim:#8a6c14; --gold-glow:#c9a22740;
+  --cyan:#4fc3f7; --cyan-dim:#1c7aab;
+  --green:#43d99e; --red:#ff5c5c; --orange:#ff9a3c;
+  --purple:#a78bfa; --pink:#f472b6;
+  --text:#dce8f5; --muted:#7a91b0; --white:#f0f6ff; --r:12px; --r-lg:18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;line-height:1.6}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-orbs span{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12;animation:orb-drift 18s ease-in-out infinite alternate}
+.bg-orbs span:nth-child(1){width:600px;height:600px;background:#c9a227;top:-200px;left:-150px}
+.bg-orbs span:nth-child(2){width:400px;height:400px;background:#4fc3f7;bottom:-100px;right:-100px;animation-delay:-7s}
+.bg-orbs span:nth-child(3){width:300px;height:300px;background:#7c3aed;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-13s}
+@keyframes orb-drift{from{transform:translate(0,0)}to{transform:translate(40px,30px)}}
+.shell{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 80px}
+.header{padding:44px 0 28px;text-align:center}
+.header-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:14px;opacity:.85}
+.header h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;color:var(--white);line-height:1.15;letter-spacing:-.02em}
+.header h1 em{font-style:italic;color:var(--gold)}
+.header-sub{font-size:.88rem;color:var(--muted);margin-top:8px;font-weight:300}
+.header-rule{width:48px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto 0}
+.status-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--border2);border-radius:999px;padding:7px 16px;font-size:.82rem;font-weight:500}
+.chip-icon{font-size:.95rem;line-height:1}
+.chip-val{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.9rem}
+.chip-val.gold{color:var(--gold)}.chip-val.fire{color:var(--orange)}.chip-val.cyan{color:var(--cyan)}
+.chip-sep{width:1px;height:22px;background:var(--border2)}
+.hearts{display:flex;gap:3px}
+.heart{font-size:.9rem;transition:all .3s}
+.heart.lost{filter:grayscale(1);opacity:.2;transform:scale(.8)}
+.combo-badge{display:none;align-items:center;gap:6px;background:linear-gradient(135deg,#3b2200,#5c3700);border:1px solid var(--orange);border-radius:999px;padding:7px 16px;font-size:.82rem;font-weight:600;color:var(--orange);animation:combo-pulse 1s ease infinite}
+.combo-badge.show{display:flex}
+@keyframes combo-pulse{0%,100%{box-shadow:0 0 0 0 #ff9a3c40}50%{box-shadow:0 0 12px 4px #ff9a3c30}}
+
+/* TOPIC FILTER */
+.topic-filter-section{margin-bottom:24px}
+.filter-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:12px;text-align:center}
+.filter-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.filter-chip{padding:6px 16px;border-radius:999px;border:1.5px solid var(--border2);background:var(--panel);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s}
+.filter-chip:hover{color:var(--text);border-color:var(--muted)}
+.filter-chip.active{border-color:var(--chip-color,var(--gold));color:var(--chip-color,var(--gold));background:var(--chip-bg,#c9a22718)}
+.filter-chip[data-topic="all"]{--chip-color:var(--white);--chip-bg:#ffffff12}
+.filter-chip[data-topic="s-block"]{--chip-color:#c9a227;--chip-bg:#c9a22718}
+.filter-chip[data-topic="flame"]{--chip-color:#ff9a3c;--chip-bg:#ff9a3c18}
+.filter-chip[data-topic="solubility"]{--chip-color:#43d99e;--chip-bg:#43d99e18}
+.filter-chip[data-topic="thermal"]{--chip-color:#fca5a5;--chip-bg:#fca5a518}
+.filter-chip[data-topic="anion"]{--chip-color:#7dd3fc;--chip-bg:#7dd3fc18}
+.filter-chip[data-topic="p-block-13"]{--chip-color:#a78bfa;--chip-bg:#a78bfa18}
+.filter-chip[data-topic="p-block-14"]{--chip-color:#f9a8d4;--chip-bg:#f9a8d418}
+.filter-chip[data-topic="p-block-15"]{--chip-color:#6ee7b7;--chip-bg:#6ee7b718}
+.filter-chip[data-topic="p-block-16"]{--chip-color:#fbbf24;--chip-bg:#fbbf2418}
+.filter-chip[data-topic="p-block-17"]{--chip-color:#60a5fa;--chip-bg:#60a5fa18}
+.filter-chip[data-topic="d-block"]{--chip-color:#f472b6;--chip-bg:#f472b618}
+
+/* MODE GRID */
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:28px}
+.mode-card{position:relative;background:var(--panel);border:1.5px solid var(--border2);border-radius:var(--r-lg);padding:24px 20px 20px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s;text-align:left;overflow:hidden}
+.mode-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top left,var(--card-accent,#c9a22712) 0%,transparent 70%);pointer-events:none}
+.mode-card:hover{border-color:var(--card-color,var(--gold));box-shadow:0 0 28px -4px var(--card-accent,var(--gold-glow));transform:translateY(-2px)}
+.mode-card .mc-icon{font-size:1.8rem;margin-bottom:12px;display:block}
+.mode-card .mc-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:5px}
+.mode-card .mc-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+.mode-card .mc-tag{display:inline-block;margin-top:12px;padding:3px 10px;border-radius:999px;font-size:.68rem;font-family:'JetBrains Mono',monospace;letter-spacing:.06em;font-weight:600;background:var(--card-tag-bg,#c9a22718);color:var(--card-color,var(--gold))}
+.mode-card .mc-count{position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);background:var(--panel2);border:1px solid var(--border2);border-radius:6px;padding:2px 8px}
+.mode-card[data-mode="quiz"]{--card-color:#c9a227;--card-accent:#c9a22718;--card-tag-bg:#c9a22718}
+.mode-card[data-mode="flame"]{--card-color:#ff9a3c;--card-accent:#ff9a3c18;--card-tag-bg:#ff9a3c18}
+.mode-card[data-mode="table"]{--card-color:#43d99e;--card-accent:#43d99e18;--card-tag-bg:#43d99e18}
+.mode-card[data-mode="boss"]{--card-color:#f472b6;--card-accent:#f472b618;--card-tag-bg:#f472b618}
+
+#gameArea{display:none;animation:fade-up .35s ease}
+#gameArea.show{display:block}
+@keyframes fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.progress-row{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.progress-track{flex:1;height:4px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--cyan));border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.progress-label{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);white-space:nowrap}
+
+.timer-row{display:flex;justify-content:center;margin-bottom:16px}
+.timer-wrap{position:relative;width:72px;height:72px;flex-shrink:0}
+.timer-svg{transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:var(--panel2);stroke-width:5}
+.timer-ring{fill:none;stroke-width:5;stroke-linecap:round;stroke:var(--gold);stroke-dasharray:188.5;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .4s}
+.timer-ring.warn{stroke:var(--orange)}.timer-ring.danger{stroke:var(--red)}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.15rem;color:var(--white)}
+.timer-num.warn{color:var(--orange)}.timer-num.danger{color:var(--red)}
+
+.q-card{background:var(--panel);border:1px solid var(--border2);border-radius:var(--r-lg);padding:26px 24px 20px;margin-bottom:14px}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.q-cat{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:.7rem;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;font-weight:600}
+.cat-oxide{background:#3b1f5e44;color:#c4b5fd;border:1px solid #3b1f5e}
+.cat-reaction{background:#0e305044;color:#7dd3fc;border:1px solid #0e3050}
+.cat-flame{background:#3b200044;color:#fbbf24;border:1px solid #3b2000}
+.cat-solubility{background:#0e2e2244;color:#6ee7b7;border:1px solid #0e2e22}
+.cat-thermal{background:#2e0e0044;color:#fca5a5;border:1px solid #2e0e00}
+.cat-amphoteric{background:#1a0e3044;color:#a78bfa;border:1px solid #1a0e30}
+.cat-anion{background:#0e1e3044;color:#7dd3fc;border:1px solid #0e1e30}
+.cat-p13{background:#1e0e3044;color:#c4b5fd;border:1px solid #1e0e30}
+.cat-p14{background:#1e1e0e44;color:#fde68a;border:1px solid #1e1e0e}
+.cat-p15{background:#0e1e1044;color:#6ee7b7;border:1px solid #0e1e10}
+.cat-p16{background:#2e1e0044;color:#fbbf24;border:1px solid #2e1e00}
+.cat-p17{background:#0e1e2e44;color:#60a5fa;border:1px solid #0e1e2e}
+.cat-dblock{background:#2e0e1e44;color:#f9a8d4;border:1px solid #2e0e1e}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,3vw,1.4rem);font-weight:600;line-height:1.5;color:var(--white);margin-bottom:8px}
+.q-formula{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--cyan);background:#0a1929;border:1px solid var(--border);border-radius:6px;padding:6px 12px;display:inline-block;margin-bottom:4px}
+.options-grid{display:grid;gap:10px;margin-top:18px}
+.opt{position:relative;background:var(--panel2);border:1.5px solid var(--border2);border-radius:var(--r);padding:13px 16px 13px 50px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);text-align:left;transition:border-color .15s,background .15s,transform .1s;line-height:1.4;width:100%}
+.opt:hover:not(:disabled){border-color:var(--gold-dim);background:#1e2a3f;transform:translateX(3px)}
+.opt .opt-key{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;color:var(--muted);flex-shrink:0;transition:background .15s,color .15s}
+.opt.correct{border-color:var(--green);background:#0a2a1e}
+.opt.correct .opt-key{background:var(--green);color:#000}
+.opt.wrong{border-color:var(--red);background:#2a0a0a}
+.opt.wrong .opt-key{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.explanation{background:linear-gradient(135deg,#0a1929,#0d1f2a);border:1px solid var(--cyan-dim);border-radius:var(--r);padding:14px 16px;margin-top:14px;font-size:.84rem;line-height:1.75;color:#b2dff0;display:none;animation:slide-down .3s ease}
+.explanation.show{display:block}
+@keyframes slide-down{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.explanation strong{color:var(--cyan);font-weight:600}
+
+.nav-row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:10px;border:none;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:500;cursor:pointer;transition:all .18s;text-decoration:none;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted)}
+.btn-gold{background:var(--gold);color:#060a0f;font-weight:600}
+.btn-gold:hover{background:#e2b82c}
+.btn-gold:disabled{background:var(--gold-dim);cursor:default;opacity:.5}
+.btn-green{background:var(--green);color:#040d08;font-weight:600}
+.btn-green:hover{background:#5aedb5}
+.btn-pink{background:var(--pink);color:#1a0010;font-weight:600}
+.btn-pink:hover{background:#f9a8d4}
+
+/* FLAME */
+.flame-card{background:var(--panel);border:1px solid var(--border2);border-radius:var(--r-lg);padding:30px 24px;text-align:center;margin-bottom:14px}
+.flame-element{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,10vw,5rem);font-weight:700;color:var(--white);margin-bottom:4px;letter-spacing:-.04em;display:block}
+.flame-element-name{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted);letter-spacing:.12em;margin-bottom:24px;text-transform:uppercase}
+.colour-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:10px;max-width:540px;margin:0 auto}
+.colour-btn{position:relative;background:var(--panel2);border:2px solid var(--border2);border-radius:var(--r);padding:12px 6px 8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.76rem;color:var(--muted);transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:7px}
+.colour-swatch{width:34px;height:34px;border-radius:50%;flex-shrink:0;transition:box-shadow .2s}
+.colour-btn:hover:not(:disabled){border-color:var(--sw-color,var(--gold));color:var(--text);transform:translateY(-2px);box-shadow:0 6px 20px -6px var(--sw-color,#fff)}
+.colour-btn.correct{border-color:var(--green);background:#0a2a1e;color:var(--green)}
+.colour-btn.wrong{border-color:var(--red);background:#2a0a0a;color:var(--red)}
+.colour-btn:disabled{cursor:default}
+.colour-name{font-size:.72rem;font-weight:500;line-height:1.3;text-align:center}
+
+/* TABLE */
+.table-intro{background:var(--panel);border:1px solid var(--border2);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:14px}
+.table-intro h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:5px}
+.table-intro p{font-size:.81rem;color:var(--muted)}
+.table-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.table-tab{padding:6px 16px;border-radius:999px;border:1.5px solid var(--border2);background:var(--panel);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s}
+.table-tab.active,.table-tab:hover{border-color:var(--green);color:var(--green);background:#0a2a1e40}
+.tbl-wrap{background:var(--panel);border:1px solid var(--border2);border-radius:var(--r-lg);overflow:hidden;overflow-x:auto;margin-bottom:14px}
+.tbl-wrap table{width:100%;border-collapse:collapse;min-width:420px}
+.tbl-wrap th{background:var(--panel2);padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--cyan);letter-spacing:.06em;text-align:center;border-bottom:1px solid var(--border2);white-space:nowrap}
+.tbl-wrap th:first-child{text-align:left;color:var(--muted)}
+.tbl-wrap td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:center}
+.tbl-wrap tr:last-child td{border-bottom:none}
+.tbl-wrap td:first-child{text-align:left;font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:600;color:var(--gold);background:var(--surface);white-space:nowrap}
+.tbl-wrap tr:hover td:not(:first-child){background:#1a2340}
+.cell-btn{width:48px;height:34px;border-radius:8px;border:1.5px solid var(--border2);background:var(--panel2);font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;font-family:'JetBrains Mono',monospace}
+.cell-btn:hover:not(:disabled){border-color:var(--green);color:var(--text);background:#142a1e}
+.cell-btn.correct{border-color:var(--green);background:#0a2a1e;color:var(--green)}
+.cell-btn.wrong{border-color:var(--red);background:#2a0a0a;color:var(--red)}
+.cell-btn.revealed{border-color:var(--gold-dim);color:var(--gold);background:#1a1200}
+.cell-btn:disabled{cursor:default}
+
+/* RESULT */
+.result-screen{background:var(--panel);border:1px solid var(--border2);border-radius:var(--r-lg);padding:44px 28px;text-align:center;animation:fade-up .5s ease}
+.result-grade{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,12vw,7rem);font-weight:700;color:var(--gold);line-height:1;margin-bottom:8px}
+.result-stars{font-size:1.8rem;letter-spacing:4px;margin-bottom:4px}
+.result-label{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--muted);margin-bottom:28px}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;max-width:460px;margin:0 auto 28px}
+.rg-item{background:var(--panel2);border-radius:var(--r);padding:14px 10px;border:1px solid var(--border2)}
+.rg-val{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;line-height:1;margin-bottom:4px}
+.rg-lbl{font-size:.72rem;color:var(--muted);font-weight:300}
+.result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* BOSS MODE */
+.boss-banner{background:linear-gradient(135deg,#1a0020,#0d1a30);border:1.5px solid var(--pink);border-radius:var(--r-lg);padding:20px 24px;margin-bottom:16px;text-align:center}
+.boss-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--pink);margin-bottom:4px}
+.boss-sub{font-size:.8rem;color:var(--muted)}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--panel);border:1px solid var(--border2);border-radius:999px;padding:10px 24px;font-size:.84rem;font-weight:500;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:200;white-space:nowrap;pointer-events:none;box-shadow:0 8px 32px #00000060}
+.toast.up{transform:translateX(-50%) translateY(0)}
+.toast.good{border-color:var(--green);color:var(--green)}
+.toast.bad{border-color:var(--red);color:var(--red)}
+.toast.info{border-color:var(--gold);color:var(--gold)}
+
+@media(max-width:520px){
+  .mode-grid{grid-template-columns:1fr 1fr}
+  .q-card{padding:18px 14px}
+  .result-screen{padding:28px 16px}
+  .colour-grid{grid-template-columns:repeat(3,1fr)}
+  .filter-grid{gap:6px}
+  .filter-chip{padding:5px 12px;font-size:.72rem}
+}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><span></span><span></span><span></span></div>
+<div class="shell">
+
+<header class="header">
+  <div class="header-eyebrow">A/L · S + P + d Block · Full Notes</div>
+  <h1>රසායනාගාරය<br><em>Inorganic Night '25</em></h1>
+  <p class="header-sub">Amila Dasanayake Chemistry · සිංහල · Study Game</p>
+  <div class="header-rule"></div>
+</header>
+
+<div class="status-bar">
+  <div class="chip"><span class="chip-icon">⭐</span><span>ලකුණු</span><span class="chip-val gold" id="scoreEl">0</span></div>
+  <div class="chip-sep"></div>
+  <div class="chip"><span class="chip-icon">🔥</span><span>streak</span><span class="chip-val fire" id="streakEl">0</span></div>
+  <div class="chip-sep"></div>
+  <div class="chip"><span class="chip-icon">❤️</span><div class="hearts" id="heartsEl">
+    <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+  </div></div>
+  <div class="combo-badge" id="comboBadge"><span>⚡</span><span id="comboText">2× Combo</span></div>
+</div>
+
+<div class="topic-filter-section" id="filterSection">
+  <div class="filter-label">මාතෘකා පෙරීම · Topic Filter</div>
+  <div class="filter-grid">
+    <button class="filter-chip active" data-topic="all" onclick="setFilter('all')">🔬 සියල්ල (All)</button>
+    <button class="filter-chip" data-topic="s-block" onclick="setFilter('s-block')">S ගොනුව</button>
+    <button class="filter-chip" data-topic="flame" onclick="setFilter('flame')">🔥 ගිනි වර්ණ</button>
+    <button class="filter-chip" data-topic="solubility" onclick="setFilter('solubility')">💧 ද්‍රාව්‍යතා</button>
+    <button class="filter-chip" data-topic="thermal" onclick="setFilter('thermal')">🌡️ තාප විඝටනය</button>
+    <button class="filter-chip" data-topic="anion" onclick="setFilter('anion')">⚗️ ඇනායන පරීක්ෂා</button>
+    <button class="filter-chip" data-topic="p-block-13" onclick="setFilter('p-block-13')">13 කාණ්ඩය (Al)</button>
+    <button class="filter-chip" data-topic="p-block-14" onclick="setFilter('p-block-14')">14 කාණ්ඩය (C/Si)</button>
+    <button class="filter-chip" data-topic="p-block-15" onclick="setFilter('p-block-15')">15 කාණ්ඩය (N)</button>
+    <button class="filter-chip" data-topic="p-block-16" onclick="setFilter('p-block-16')">16 කාණ්ඩය (S/O)</button>
+    <button class="filter-chip" data-topic="p-block-17" onclick="setFilter('p-block-17')">17 කාණ්ඩය (Cl)</button>
+    <button class="filter-chip" data-topic="d-block" onclick="setFilter('d-block')">🔮 d ගොනුව</button>
+  </div>
+</div>
+
+<div class="mode-grid" id="modeSelector">
+  <button class="mode-card" data-mode="quiz" onclick="startMode('quiz')">
+    <span class="mc-icon">🧪</span>
+    <div class="mc-title">MCQ ප්‍රශ්න</div>
+    <div class="mc-desc">Multiple choice · 30s per Q · streak + combo</div>
+    <span class="mc-tag" id="quizCountTag">⏱ Timed · 30s</span>
+  </button>
+  <button class="mode-card" data-mode="flame" onclick="startMode('flame')">
+    <span class="mc-icon">🔥</span>
+    <div class="mc-title">ගිනි පරීක්ෂාව</div>
+    <div class="mc-desc">ලෝහය → නිවැරදි ගිනිදැල් වර්ණය ක්ලික් කරන්න</div>
+    <span class="mc-tag">⏱ 20s</span>
+  </button>
+  <button class="mode-card" data-mode="table" onclick="startMode('table')">
+    <span class="mc-icon">📊</span>
+    <div class="mc-title">වගු සම්පූර්ණ</div>
+    <div class="mc-desc">ඔක්සයිඩ් · ද්‍රාව්‍යතා · ✓/✗/½ grid</div>
+    <span class="mc-tag">Interactive</span>
+  </button>
+  <button class="mode-card" data-mode="boss" onclick="startMode('boss')">
+    <span class="mc-icon">👹</span>
+    <div class="mc-title">Boss Fight</div>
+    <div class="mc-desc">ප්‍රශ්න 20 · සියලු මාතෘකා · A/L Exam style</div>
+    <span class="mc-tag">20Q · No hints</span>
+  </button>
+</div>
+
+<div id="gameArea"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ======================================================
+// ALL QUESTIONS — from all 24 pages
+// ======================================================
+const ALL_QUESTIONS = [
+
+// ── S-BLOCK: OXIDES ───────────────────────────────────
+{topic:'s-block',cat:'oxide',catLabel:'ඔක්සයිඩ',
+ q:'Li ඔක්සිජන් සමඟ ප්‍රතිකාරයේදී ලැබෙන ප්‍රධාන නිෂ්පාදිතය?',
+ formula:'Li + O₂ → ?',
+ opts:['Li₂O (ඔක්සයිඩ)','Li₂O₂ (පෙරොක්සයිඩ)','LiO₂ (සූපර්ඔක්සයිඩ)','Li₂O₃'],
+ ans:0, exp:'<strong>4Li + O₂ → 2Li₂O</strong>. Li පමණක් සාමාන්‍ය ඔක්සයිඩ් ලබා දෙයි. Li→ oxide, Na→ peroxide, K/Rb/Cs→ superoxide.'},
+
+{topic:'s-block',cat:'oxide',catLabel:'ඔක්සයිඩ',
+ q:'Na ඔක්සිජන් සමඟ ප්‍රධාන නිෂ්පාදිතය?',
+ formula:'Na + O₂ → ?',
+ opts:['Na₂O (ඔක්සයිඩ)','Na₂O₂ (පෙරොක්සයිඩ)','NaO₂ (සූපර්ඔක්සයිඩ)','Na₂O₃'],
+ ans:1, exp:'<strong>2Na + O₂ → Na₂O₂</strong>. Na ගේ ප්‍රධාන නිෂ්පාදිතය peroxide ය.'},
+
+{topic:'s-block',cat:'oxide',catLabel:'ඔක්සයිඩ',
+ q:'K, Rb, Cs ඔක්සිජන් සමඟ ලැබෙන ප්‍රධාන නිෂ්පාදිතය?',
+ formula:'K + O₂ → ?',
+ opts:['K₂O (ඔක්සයිඩ)','K₂O₂ (පෙරොක්සයිඩ)','KO₂ (සූපර්ඔක්සයිඩ)','K₃O'],
+ ans:2, exp:'<strong>K + O₂ → KO₂</strong>. K, Rb, Cs → superoxide. Li→oxide, Na→peroxide, K/Rb/Cs→superoxide.'},
+
+{topic:'s-block',cat:'oxide',catLabel:'ඔක්සයිඩ',
+ q:'II කාණ්ඩයේ Ba ඔක්සිජන් සමඟ විශේෂ නිෂ්පාදිතය?',
+ formula:'Ba + O₂ → ?',
+ opts:['BaO₂ (peroxide) ද ලැබිය හැකිය','BaO (oxide) පමණි','BaO₃','Ba₂O'],
+ ans:0, exp:'<strong>Ba</strong> II කාණ්ඩයේ ඒකමාත්‍ර ලෝහය — BaO₂ (peroxide) ද ලැබිය හැකිය. Be, Mg oxide පමණකි.'},
+
+{topic:'s-block',cat:'oxide',catLabel:'ඔක්සයිඩ',
+ q:'K₂O₂ (potassium peroxide) ජලය සමඟ ප්‍රතිකාරය?',
+ formula:'K₂O₂ + H₂O → ?',
+ opts:['KOH + H₂O₂','KOH + O₂','K₂O + H₂O₂','KH + O₂'],
+ ans:0, exp:'<strong>2K₂O₂ + 2H₂O → 4KOH + O₂</strong> (H₂O₂ is intermediate, rapidly decomposes). Peroxide ජලය සමඟ KOH සහ O₂ ලබා දෙයි.'},
+
+{topic:'s-block',cat:'oxide',catLabel:'ඔක්සයිඩ',
+ q:'KO₂ (potassium superoxide) ජලය සමඟ ප්‍රතිකාරය?',
+ formula:'KO₂ + H₂O → ?',
+ opts:['4KOH + 3O₂ (balanced overall)','KOH + O₂','K₂O + O₂','KOH'],
+ ans:0, exp:'<strong>4KO₂ + 2H₂O → 4KOH + 3O₂</strong>. Superoxide ජලය සමඟ KOH සහ O₂ ලබා දෙයි.'},
+
+// ── S-BLOCK: WATER REACTIONS ──────────────────────────
+{topic:'s-block',cat:'reaction',catLabel:'ජල ප්‍රතිකාරය',
+ q:'Li ජලය සමඟ නිෂ්පාදිත?',
+ formula:'Li + H₂O → ?',
+ opts:['LiOH + ½H₂↑','Li₂O + H₂','LiH + OH⁻','Li(OH)₂ + H₂'],
+ ans:0, exp:'<strong>2Li + 2H₂O → 2LiOH + H₂↑</strong>. Li සෙමෙන් ජලය සමඟ ප්‍රතිකාරය කරයි.'},
+
+{topic:'s-block',cat:'reaction',catLabel:'ජල ප්‍රතිකාරය',
+ q:'Be ජලය සමඟ ප්‍රතිකාරය කරයිද?',
+ formula:'Be + H₂O → ?',
+ opts:['ශීඝ්‍රයෙන් කරයි','සෙමෙන් කරයි','නොකරයි (✗)','ගිනිගෙන ප්‍රතිකාරය'],
+ ans:2, exp:'<strong>Be ජලය සමඟ ප්‍රතිකාරය නොකරයි</strong>. ශීතල හෝ උෂ්ණ. Oxide ස්ථිර ආවරණය ලෝහය ආරක්ෂා කරයි.'},
+
+{topic:'s-block',cat:'reaction',catLabel:'ජල ප්‍රතිකාරය',
+ q:'Mg ශීතල ජලය සමඟ?',
+ formula:'Mg + H₂O → ?',
+ opts:['ශීඝ්‍රයෙන් ප්‍රතිකාරය','ඉතා සෙමෙන් — Mg(OH)₂ + H₂↑','ප්‍රතිකාරය නොකරයි','MgO + H₂'],
+ ans:1, exp:'<strong>Mg + 2H₂O → Mg(OH)₂ + H₂↑</strong> (ඉතා සෙමෙන්). Ca, Sr, Ba ශීතල ජලය සමඟ ශීඝ්‍රයෙන් ප්‍රතිකාරය.'},
+
+{topic:'s-block',cat:'reaction',catLabel:'ජල ප්‍රතිකාරය',
+ q:'Na ජලය සමඟ ප්‍රතිකාරය — නිෂ්පාදිත?',
+ formula:'2Na + 2H₂O → ?',
+ opts:['2NaOH + H₂↑','Na₂O + H₂','2NaH + O₂','NaOH + NaH'],
+ ans:0, exp:'<strong>2Na + 2H₂O → 2NaOH + H₂↑</strong>. NaOH = caustic soda.'},
+
+{topic:'s-block',cat:'reaction',catLabel:'ජල ප්‍රතිකාරය',
+ q:'Ca ශීතල ජලය සමඟ?',
+ formula:'Ca + 2H₂O → ?',
+ opts:['CaO + H₂','Ca(OH)₂ + H₂↑','CaH₂ + O₂','Ca(OH)₂ + O₂'],
+ ans:1, exp:'<strong>Ca + 2H₂O → Ca(OH)₂ + H₂↑</strong>. Ca ශීතල ජලය සමඟ ශීඝ්‍රයෙන් ප්‍රතිකාරය.'},
+
+// ── S-BLOCK: NITROGEN ─────────────────────────────────
+{topic:'s-block',cat:'reaction',catLabel:'N₂ ප්‍රතිකාරය',
+ q:'Li N₂ සමඟ ප්‍රතිකාරය ලැබෙන නිෂ්පාදිතය?',
+ formula:'Li + N₂ → ?',
+ opts:['Li₃N (රතු ඝනය)','LiN','Li₂N₃','LiNH₂'],
+ ans:0, exp:'<strong>6Li + N₂ → 2Li₃N</strong> (රතු ඝනය). I කාණ්ඩයේ Li පමණක් II කාණ්ඩයේ සියල්ල N₂ සමඟ ප්‍රතිකාරය.'},
+
+{topic:'s-block',cat:'reaction',catLabel:'N₂ ප්‍රතිකාරය',
+ q:'Mg + N₂ ප්‍රතිකාරය?',
+ formula:'Mg + N₂ → Δ',
+ opts:['Mg₃N₂','MgN','Mg₂N₃','MgNH'],
+ ans:0, exp:'<strong>3Mg + N₂ → Mg₃N₂</strong>. II කාණ්ඩ ලෝහ රත් කිරීමේදී N₂ සමඟ ප්‍රතිකාරය.'},
+
+{topic:'s-block',cat:'reaction',catLabel:'H₂ ප්‍රතිකාරය',
+ q:'Li H₂ සමඟ ප්‍රතිකාරය?',
+ formula:'Li + H₂ → ?',
+ opts:['LiH','Li₂H','LiH₂','Li₂H₂'],
+ ans:0, exp:'<strong>2Li + H₂ → 2LiH</strong>. Be H₂ සමඟ ප්‍රතිකාරය නොකරයි.'},
+
+{topic:'s-block',cat:'reaction',catLabel:'H₂ ප්‍රතිකාරය',
+ q:'NaH ජලය සමඟ ප්‍රතිකාරය?',
+ formula:'NaH + H₂O → ?',
+ opts:['NaOH + H₂↑','NaOH + H₂O₂','Na + H₂','Na₂O + H₂'],
+ ans:0, exp:'<strong>NaH + H₂O → NaOH + H₂↑</strong>. S block metal hydrides ජලය සමඟ base + H₂ ලබා දෙයි.'},
+
+// ── FLAME TESTS ───────────────────────────────────────
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Li ගිනිදැල් වර්ණය?',
+ formula:'Li — flame test',
+ opts:['කිරිමිසන් රතු (crimson)','කහ (yellow)','ලයිලාක් (lilac)','ඇපල් කොළ'],
+ ans:0, exp:'<strong>Li → crimson (කිරිමිසන්)</strong>. Li = Lipstick! මතකශක්‍රිය: Li = Lipstick = crimson.'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Na ගිනිදැල් වර්ණය?',
+ formula:'Na — flame test',
+ opts:['කිරිමිසන් රතු','කහ (yellow)','ලයිලාක්','ශ්‍රී ගිනිදැල්-රතු'],
+ ans:1, exp:'<strong>Na → කහ (yellow)</strong>. ඉතා දීප්තිමත් කහ. නිවැස් ලාම්පු ද Na vapor light.'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'K ගිනිදැල් වර්ණය?',
+ formula:'K — flame test',
+ opts:['කිරිමිසන්','කහ','ලයිලාක් / ජම්බු (lilac)','ශ්‍රී ගිනිදැල්-රතු'],
+ ans:2, exp:'<strong>K → ලයිලාක් (lilac)</strong>. K = lilac (ළා ජම්බු).'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Rb ගිනිදැල් වර්ණය?',
+ formula:'Rb — flame test',
+ opts:['කිරිමිසන්','රතු','ලයිලාක්','කහ'],
+ ans:1, exp:'<strong>Rb → රතු (red)</strong>. Rhyme: Rb = red!'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Cs ගිනිදැල් වර්ණය?',
+ formula:'Cs — flame test',
+ opts:['නිල්','ලයිලාක්','රතු','කොළ'],
+ ans:0, exp:'<strong>Cs → නිල් (blue)</strong>. Cs ගිනිදැල් නිල් වේ.'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Ca ගිනිදැල් වර්ණය?',
+ formula:'Ca — flame test',
+ opts:['කිරිමිසන්','ශ්‍රී ගිනිදැල්-රතු (brick-red)','ලයිලාක්','ඇපල් කොළ'],
+ ans:1, exp:'<strong>Ca → brick-red (ශ්‍රී ගිනිදැල්-රතු)</strong>. Carrot = orange-red. Ca = carrot!'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Sr ගිනිදැල් වර්ණය?',
+ formula:'Sr — flame test',
+ opts:['ශ්‍රී ගිනිදැල්-රතු','ඇපල් කොළ','කිරිමිසන් රතු (crimson)','ලයිලාක්'],
+ ans:2, exp:'<strong>Sr → crimson (කිරිමිසන්)</strong>. Strawberry = crimson! Ba contrast-ය කොළ.'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Ba ගිනිදැල් වර්ණය?',
+ formula:'Ba — flame test',
+ opts:['ශ්‍රී ගිනිදැල්-රතු','ලයිලාක්','කිරිමිසන්','ඇපල් කොළ (apple-green)'],
+ ans:3, exp:'<strong>Ba → ඇපල් කොළ (apple-green)</strong>. Ba = Banana? නෑ! Ba = Green (ඇපල්)!'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Cu ගිනිදැල් වර්ණය?',
+ formula:'Cu — flame test',
+ opts:['රතු','කහ','නිල්-කොළ (blue-green)','ලයිලාක්'],
+ ans:2, exp:'<strong>Cu → නිල්-කොළ (blue-green)</strong>. Cu = blue-green.'},
+
+{topic:'flame',cat:'flame',catLabel:'ගිනි වර්ණ',
+ q:'Mg ගිනිදැල් වර්ණය?',
+ formula:'Mg — flame test',
+ opts:['ඇපල් කොළ','කිරිමිසන්','දීප්තිමත් සුදු (brilliant white)','ලයිලාක්'],
+ ans:2, exp:'<strong>Mg → දීප්තිමත් සුදු (brilliant white)</strong>. Mg දහනය = UV blink!'},
+
+// ── SOLUBILITY ────────────────────────────────────────
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'BaSO₄ ජලයේ ද්‍රාව්‍යතාව?',
+ formula:'BaSO₄ solubility',
+ opts:['ද්‍රාව්‍ය (✓)','අර්ධ ද්‍රාව්‍ය (½)','අද්‍රාව්‍ය (✗)','රත් කිරීමේදී ද්‍රාව්‍ය'],
+ ans:2, exp:'<strong>BaSO₄ → ✗</strong>. II SO₄²⁻: Mg=✓, Ca=½, Sr=✗, Ba=✗. ↑ ↓ ✓→✗.'},
+
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'Mg(OH)₂ ජලයේ ද්‍රාව්‍යතාව?',
+ formula:'Mg(OH)₂',
+ opts:['ද්‍රාව්‍ය (✓)','අර්ධ ද්‍රාව්‍ය (½)','අද්‍රාව්‍ය (✗)','Ca(OH)₂ මෙන්'],
+ ans:2, exp:'<strong>Mg(OH)₂ → ✗</strong>. II OH⁻: Mg=✗, Ca=½, Sr=✓, Ba=✓. ↑ ✗→✓.'},
+
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'MgSO₄ (Epsom salt) ද්‍රාව්‍යතාව?',
+ formula:'MgSO₄',
+ opts:['ද්‍රාව්‍ය (✓)','අර්ධ (½)','අද්‍රාව්‍ය (✗)','ද්‍රාව්‍ය නැත'],
+ ans:0, exp:'<strong>MgSO₄ → ✓</strong>. SO₄ pattern OH ට ප්‍රතිවිරුද්ධ: Mg=✓, Ca=½, Ba=✗.'},
+
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'Ca(OH)₂ ද්‍රාව්‍යතාව?',
+ formula:'Ca(OH)₂',
+ opts:['ද්‍රාව්‍ය (✓)','අර්ධ ද්‍රාව්‍ය (½)','අද්‍රාව්‍ය (✗)','ශීතල ජලයේ අද්‍රාව්‍ය'],
+ ans:1, exp:'<strong>Ca(OH)₂ → ½ (අර්ධ)</strong>. OH II: Mg=✗, Ca=½, Sr=✓, Ba=✓.'},
+
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'Ba(OH)₂ ද්‍රාව්‍යතාව?',
+ formula:'Ba(OH)₂',
+ opts:['ද්‍රාව්‍ය (✓)','අර්ධ (½)','අද්‍රාව්‍ය (✗)','රත් කිරීමේදී ද්‍රාව්‍ය'],
+ ans:0, exp:'<strong>Ba(OH)₂ → ✓ (ද්‍රාව්‍ය)</strong>. II OH: ↑ ↓ Mg→ Ba වන විට ද්‍රාව්‍යතාව වැඩිවේ.'},
+
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'CaSO₄ ද්‍රාව්‍යතාව?',
+ formula:'CaSO₄',
+ opts:['ද්‍රාව්‍ය (✓)','අර්ධ (½)','අද්‍රාව්‍ය (✗)','ගිනිදැල් රතු'],
+ ans:1, exp:'<strong>CaSO₄ → ½ (අර්ධ)</strong>. II SO₄: Mg=✓, Ca=½, Sr=✗, Ba=✗.'},
+
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'SrSO₄ ද්‍රාව්‍යතාව?',
+ formula:'SrSO₄',
+ opts:['ද්‍රාව්‍ය','අර්ධ','අද්‍රාව්‍ය (✗)','Sr OH ද?'],
+ ans:2, exp:'<strong>SrSO₄ → ✗</strong>. SO₄ II: Mg=✓, Ca=½, Sr=✗, Ba=✗.'},
+
+{topic:'solubility',cat:'solubility',catLabel:'ද්‍රාව්‍යතාව',
+ q:'MgCO₃ ද්‍රාව්‍යතාව?',
+ formula:'MgCO₃',
+ opts:['ද්‍රාව්‍ය','අර්ධ','අද්‍රාව්‍ය (✗)','ද්‍රාව්‍ය, රතු'],
+ ans:2, exp:'<strong>MgCO₃ → ✗</strong>. S-block carbonates බොහොමයක් ජලයේ නොදිය නොවේ.'},
+
+// ── THERMAL DECOMPOSITION ─────────────────────────────
+{topic:'thermal',cat:'thermal',catLabel:'තාප විඝටනය',
+ q:'NaHCO₃ රත් කිරීමේදී?',
+ formula:'2NaHCO₃ → Δ',
+ opts:['Na₂O + CO₂ + H₂O','Na₂CO₃ + CO₂ + H₂O','NaOH + CO₂','Na + H₂O + CO₂'],
+ ans:1, exp:'<strong>2NaHCO₃ → Na₂CO₃ + CO₂↑ + H₂O</strong>. Na₂CO₃ ස්ථාවරය.'},
+
+{topic:'thermal',cat:'thermal',catLabel:'තාප විඝටනය',
+ q:'Mg(NO₃)₂ රත් කිරීමේදී?',
+ formula:'2Mg(NO₃)₂ → Δ',
+ opts:['2MgO + 4NO₂ + O₂','Mg + NO₂ + O₂','MgNO₃ + O₂','MgO + N₂ + O₂'],
+ ans:0, exp:'<strong>2Mg(NO₃)₂ → 2MgO + 4NO₂ + O₂</strong>. II nitrates → oxide + NO₂ + O₂.'},
+
+{topic:'thermal',cat:'thermal',catLabel:'තාප විඝටනය',
+ q:'NaNO₃ රත් කිරීමේදී?',
+ formula:'NaNO₃ → Δ',
+ opts:['Na₂O + NO₂ + O₂','NaNO₂ + O₂','Na + NO₂ + O₂','NaOH + NO₂'],
+ ans:1, exp:'<strong>2NaNO₃ → 2NaNO₂ + O₂</strong>. I කාණ්ඩ (Li හැර) nitrates → nitrite + O₂.'},
+
+{topic:'thermal',cat:'thermal',catLabel:'තාප විඝටනය',
+ q:'LiNO₃ රත් කිරීමේදී?',
+ formula:'4LiNO₃ → Δ',
+ opts:['LiNO₂ + O₂','Li₂O + NO₂ + O₂','LiO₂ + N₂','LiOH + NO₂'],
+ ans:1, exp:'<strong>4LiNO₃ → 2Li₂O + 4NO₂ + O₂</strong>. Li II කාණ්ඩය මෙන් ක්‍රියා කරයි.'},
+
+{topic:'thermal',cat:'thermal',catLabel:'තාප විඝටනය',
+ q:'Mg(HCO₃)₂ රත් කිරීමේදී?',
+ formula:'Mg(HCO₃)₂ → Δ',
+ opts:['MgCO₃ + CO₂ + H₂O','MgO + CO₂','MgO + H₂O','MgCO₃'],
+ ans:0, exp:'<strong>Mg(HCO₃)₂ → MgCO₃ + CO₂↑ + H₂O</strong>. Bicarbonates රත් කිරීමේදී carbonate + CO₂ + H₂O.'},
+
+{topic:'thermal',cat:'thermal',catLabel:'තාප විඝටනය',
+ q:'Mg(OH)₂ රත් කිරීමේදී?',
+ formula:'Mg(OH)₂ → Δ',
+ opts:['MgO + H₂O','Mg + H₂O₂','MgO + H₂ + O','Mg₂O + H₂O'],
+ ans:0, exp:'<strong>Mg(OH)₂ → MgO + H₂O</strong>. II hydroxides රත් කිරීමේදී oxide + H₂O ලබා දෙයි.'},
+
+{topic:'thermal',cat:'thermal',catLabel:'තාප විඝටනය',
+ q:'MgCO₃ රත් කිරීමේදී?',
+ formula:'MgCO₃ → Δ',
+ opts:['MgO + CO₂','Mg + CO₂','Mg + CO₃²⁻','MgO + CO'],
+ ans:0, exp:'<strong>MgCO₃ → MgO + CO₂↑</strong>. II carbonates රත් කිරීමේදී oxide + CO₂.'},
+
+// ── ANION ANALYSIS (pages 6-8) ────────────────────────
+{topic:'anion',cat:'anion',catLabel:'ඇනායන',
+ q:'CO₃²⁻ ඇනායනය H⁺ සමඟ දෙන ගෑස?',
+ formula:'CO₃²⁻ + H⁺ → ?',
+ opts:['CO₂ (ගිනිදැල් නිවයි)','SO₂ (කලු)','H₂S (ගොළු)','NO₂ (දුඹුරු)'],
+ ans:0, exp:'<strong>CO₃²⁻ + H⁺ → CO₂</strong>. CO₂ ගිනිදැල් නිවයි, Ca(OH)₂ ජලයට CO₂ දී milky කරයි.'},
+
+{topic:'anion',cat:'anion',catLabel:'ඇනායන',
+ q:'S²⁻ ඇනායනය H⁺ සමඟ?',
+ formula:'S²⁻ + H⁺ → ?',
+ opts:['SO₂','H₂S (කුහුඹු ගොළු)','H₂SO₄','S'],
+ ans:1, exp:'<strong>S²⁻ + H⁺ → H₂S</strong> (කුහුඹු ගොළු ගෑස). Pb acetate paper කලු කරයි.'},
+
+{topic:'anion',cat:'anion',catLabel:'ඇනායන',
+ q:'SO₃²⁻ ඇනායනය H⁺ සමඟ?',
+ formula:'SO₃²⁻ + H⁺ → ?',
+ opts:['SO₂ (kMnO₄ discolor)','H₂SO₃','SO₃','H₂S'],
+ ans:0, exp:'<strong>SO₃²⁻ + H⁺ → SO₂</strong>. SO₂ KMnO₄ විවර්ණ කරයි, දර්පණ ලෙස ඔපකරයි.'},
+
+{topic:'anion',cat:'anion',catLabel:'ඇනායන',
+ q:'NO₂⁻ ඇනායනය H⁺ සමඟ?',
+ formula:'NO₂⁻ + H⁺ → ?',
+ opts:['NO₂ (දුඹුරු ගෑස)','N₂','NH₃','HNO₂'],
+ ans:0, exp:'<strong>NO₂⁻ + H⁺ → NO₂</strong> (දුඹුරු ගෑස). NO₂ = දුඹුරු වායුව.'},
+
+{topic:'anion',cat:'anion',catLabel:'ඇනායන',
+ q:'AgCl සෑදීමේ reaction?',
+ formula:'Cl⁻ + Ag⁺ → ?',
+ opts:['AgCl (සුදු ↓)','AgBr (ළා කිරිමිසන්)','AgI (කහ ↓)','AgF'],
+ ans:0, exp:'<strong>Cl⁻ + Ag⁺ → AgCl ↓ (සුදු)</strong>. AgCl dilute NH₃ සහ conc. NH₃ දෙකෙහිම දිය වේ.'},
+
+{topic:'anion',cat:'anion',catLabel:'ඇනායන',
+ q:'AgBr ජලයෙහි NH₃ සමඟ?',
+ formula:'AgBr + NH₃ → ?',
+ opts:['AgCl මෙන් දිය වේ','conc. NH₃ හි දිය වේ, dilute NH₃ නෙමේ','දිය නොවේ','H₂SO₄ හි දිය වේ'],
+ ans:1, exp:'<strong>AgBr → conc. NH₃ හිදී දිය වේ, dilute NH₃ නෙමේ.</strong> AgCl: දෙකෙහිම දිය. AgI: දෙකෙහිම නෙමේ.'},
+
+{topic:'anion',cat:'anion',catLabel:'ඇනායන',
+ q:'I⁻ + Cl₂ ප්‍රතිකාරය?',
+ formula:'2I⁻ + Cl₂ → ?',
+ opts:['Cl⁻ + I₂ (දුඹුරු)','ICl + HCl','I₂Cl₂','I⁻ + Cl⁻'],
+ ans:0, exp:'<strong>2I⁻ + Cl₂ → 2Cl⁻ + I₂</strong>. I₂ ලැබේ (දුඹුරු). CCl₄ ස්ථරය දම් දුඹුරු.'},
+
+// ── P-BLOCK GROUP 13 (pages 9) ────────────────────────
+{topic:'p-block-13',cat:'p13',catLabel:'13 කාණ්ඩය',
+ q:'Al + O₂ ප්‍රතිකාරය?',
+ formula:'Al + O₂ → ?',
+ opts:['4Al + 3O₂ → 2Al₂O₃','Al + O₂ → AlO₂','2Al + O₂ → Al₂O','Al₂O₃ → 2Al + 3/2 O₂'],
+ ans:0, exp:'<strong>4Al + 3O₂ → 2Al₂O₃</strong> (ශ්‍රී-සුදු ගිනිදැල්). Al₂O₃ ස්ථිර oxide ස්ථරය ලෝහය ආරක්ෂා කරයි.'},
+
+{topic:'p-block-13',cat:'p13',catLabel:'13 කාණ්ඩය',
+ q:'Al + N₂ ප්‍රතිකාරය?',
+ formula:'Al + N₂ → ?',
+ opts:['2Al + N₂ → 2AlN','Al₃N₂','AlN₃','Al + N₂ → X'],
+ ans:0, exp:'<strong>2Al + N₂ → 2AlN</strong>. Al nitride.'},
+
+{topic:'p-block-13',cat:'p13',catLabel:'13 කාණ්ඩය',
+ q:'Al + NaOH ජලය ප්‍රතිකාරය?',
+ formula:'Al + NaOH + H₂O → ?',
+ opts:['2H₂O + 2Al + 2NaOH → 2NaAlO₂ + 3H₂↑','Al(OH)₃ + Na','AlO⁻ + NaH','Al₂O₃ + H₂'],
+ ans:0, exp:'<strong>2H₂O + 2Al + 2NaOH → 2NaAlO₂ + 3H₂↑</strong>. Al ආම්ෆොටේරික් ලෝහය — base සමඟ ද ප්‍රතිකාරය.'},
+
+{topic:'p-block-13',cat:'p13',catLabel:'13 කාණ්ඩය',
+ q:'Al + HCl ප්‍රතිකාරය?',
+ formula:'Al + HCl → ?',
+ opts:['2Al + 6HCl → 2AlCl₃ + 3H₂','Al + HCl → AlH + Cl₂','Al₂Cl₃ + H₂','Al + HCl → X'],
+ ans:0, exp:'<strong>2Al + 6HCl → 2AlCl₃ + 3H₂</strong>. Al acid සමඟ ද react කරයි.'},
+
+{topic:'p-block-13',cat:'p13',catLabel:'13 කාණ්ඩය',
+ q:'Al³⁺ OH⁻ යෙදීමෙන් ලැබෙන precipitate?',
+ formula:'Al³⁺ + OH⁻ → ?',
+ opts:['Al(OH)₃ (සුදු ↓) — amphoteric','AlOH (කහ)','Al₂O₃·H₂O','Al(OH)₄⁻ at first'],
+ ans:0, exp:'<strong>Al³⁺ + 3OH⁻ → Al(OH)₃ ↓ (සුදු)</strong>. අතිරේක OH⁻ ← Al(OH)₄⁻ (aq) = AlO₂⁻. Amphoteric!'},
+
+{topic:'p-block-13',cat:'p13',catLabel:'13 කාණ්ඩය',
+ q:'Al³⁺ excess NH₃ සමඟ?',
+ formula:'Al³⁺ + excess NH₃ → ?',
+ opts:['Al(OH)₃ ↓ රඳා ගනී (X)','[Al(NH₃)₄]³⁺ ලබා දෙයි','AlO₂⁻','AlN'],
+ ans:0, exp:'<strong>Al(OH)₃ NH₃ excess හිදී dissolve නොවේ (✗)</strong>. Al³⁺ excess NH₃ → Al(OH)₃ ↓ රඳා ගනී. (Zn²⁺ dissolve වේ!)'},
+
+// ── P-BLOCK GROUP 14 (pages 10) ───────────────────────
+{topic:'p-block-14',cat:'p14',catLabel:'14 කාණ්ඩය',
+ q:'CO₂ ගිනිදැල් සමඟ?',
+ formula:'CO₂ + flame',
+ opts:['ගිනිදැල් නිවයි','දිදුළනයි','CO ලබා දෙයි','H₂ + CO'],
+ ans:0, exp:'<strong>CO₂ ගිනිදැල් නිවයි</strong>. (ඩෙයිම්ස්තී ශිලාමය ගිනිදැල් නොනිවේ — F).'},
+
+{topic:'p-block-14',cat:'p14',catLabel:'14 කාණ්ඩය',
+ q:'CO ගෑස් ගැන නිවැරදි ප්‍රකාශය?',
+ formula:'CO properties',
+ opts:['CO = "Silent killer" — වර්ණ රහිත, ගන්ධ රහිත, විෂ','CO₂ සෑදෙයි','ජලයේ ද්‍රාව්‍ය','දුඹුරු ගෑස'],
+ ans:0, exp:'<strong>CO = "Silent Killer"</strong> — CO Hb සමඟ ශක්‍රිතව බැදේ, O₂ ගමන ශ්‍රී ශ්‍රී නැවතේ.'},
+
+{topic:'p-block-14',cat:'p14',catLabel:'14 කාණ්ඩය',
+ q:'Ca(OH)₂ ජල + CO₂ ප්‍රතිකාරය (lime water)?',
+ formula:'Ca(OH)₂ + CO₂ → ?',
+ opts:['CaCO₃↓ + H₂O (milky)','Ca + CO₂','CaO + H₂O','Ca(HCO₃)₂'],
+ ans:0, exp:'<strong>Ca(OH)₂ + CO₂ → CaCO₃ ↓ + H₂O</strong> (milky white). CO₂ test!'},
+
+{topic:'p-block-14',cat:'p14',catLabel:'14 කාණ්ඩය',
+ q:'CaCO₃ + CO₂ + H₂O ද්‍රාව්‍ය?',
+ formula:'CaCO₃ + CO₂ + H₂O → ?',
+ opts:['Ca(HCO₃)₂ (ද්‍රාව්‍ය)','CaO + CO₂','Ca + H₂CO₃','ප්‍රතිකාරය නොවේ'],
+ ans:0, exp:'<strong>CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂</strong>. limestone stalagmite/stalactite!'},
+
+{topic:'p-block-14',cat:'p14',catLabel:'14 කාණ්ඩය',
+ q:'NaOH + CO₂ ප්‍රතිකාරය?',
+ formula:'NaOH + CO₂ → ?',
+ opts:['2NaOH + CO₂ → Na₂CO₃ + H₂O','Na₂O + CO₂','NaHCO₃','NaO + CO₂'],
+ ans:0, exp:'<strong>2NaOH + CO₂ → Na₂CO₃ + H₂O</strong>. CO₂ excess → 2NaHCO₃.'},
+
+// ── P-BLOCK GROUP 15 (pages 11-13) ────────────────────
+{topic:'p-block-15',cat:'p15',catLabel:'15 කාණ්ඩය',
+ q:'N ශ්‍රේෂ්ඨ ඔක්සිකරණ අංකය?',
+ formula:'N oxidation states',
+ opts:['+5 (N₂O₅, HNO₃)','−3 (NH₃)','+4 (NO₂)','+3 (HNO₂)'],
+ ans:0, exp:'<strong>N = −3 to +5</strong>. HNO₃ (+5), N₂O₅ (+5), NO₂ (+4), HNO₂ (+3), NO (+2), N₂O (+1).'},
+
+{topic:'p-block-15',cat:'p15',catLabel:'15 කාණ්ඩය',
+ q:'NH₄Cl + NaOH රත් කිරීමේදී?',
+ formula:'NH₄Cl + NaOH → Δ',
+ opts:['NH₃ + NaCl + H₂O','NaOH + Cl₂','N₂ + NaCl','NH₄OH'],
+ ans:0, exp:'<strong>NH₄Cl + NaOH → NH₃↑ + NaCl + H₂O</strong>. ශ්‍රේෂ්ඨ NH₃ නිෂ්පාදිත!'},
+
+{topic:'p-block-15',cat:'p15',catLabel:'15 කාණ්ඩය',
+ q:'NH₄Cl රත් කිරීමේදී?',
+ formula:'NH₄Cl → Δ',
+ opts:['NH₃↑ + HCl↑','N₂ + HCl','NH₃ + Cl₂','NaCl + H₂'],
+ ans:0, exp:'<strong>NH₄Cl → NH₃ + HCl</strong> (dissosiates). ශීතල කිරීමේදී නැවත NH₄Cl සෑදේ.'},
+
+{topic:'p-block-15',cat:'p15',catLabel:'15 කාණ්ඩය',
+ q:'4NH₃ + 5O₂ (Pt/850°C)?',
+ formula:'NH₃ + O₂ → (Pt catalyst)',
+ opts:['4NO + 6H₂O (Ostwald process)','2N₂ + 6H₂O','N₂O + H₂O','NH₄OH'],
+ ans:0, exp:'<strong>4NH₃ + 5O₂ → 4NO + 6H₂O</strong>. Pt/850°C = Ostwald process. HNO₃ නිෂ්පාදනය.'},
+
+{topic:'p-block-15',cat:'p15',catLabel:'15 කාණ්ඩය',
+ q:'HNO₃ (conc) + Cu ප්‍රතිකාරය?',
+ formula:'Cu + HNO₃(conc) → ?',
+ opts:['Cu(NO₃)₂ + NO₂ + H₂O','Cu(NO₃)₂ + NO + H₂O','CuO + HNO₂','Cu + N₂'],
+ ans:0, exp:'<strong>Cu + 4HNO₃(conc) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O</strong>. conc HNO₃ → NO₂ ලබා දෙයි.'},
+
+{topic:'p-block-15',cat:'p15',catLabel:'15 කාණ්ඩය',
+ q:'HNO₃ (dilute) + Cu ප්‍රතිකාරය?',
+ formula:'Cu + HNO₃(dilute) → ?',
+ opts:['Cu(NO₃)₂ + NO + H₂O','Cu(NO₃)₂ + NO₂','Cu + HNO₂','CuNO₃'],
+ ans:0, exp:'<strong>3Cu + 8HNO₃(dilute) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O</strong>. Dilute HNO₃ → NO.'},
+
+{topic:'p-block-15',cat:'p15',catLabel:'15 කාණ්ඩය',
+ q:'2NH₃ + 3Cl₂ (excess) ප්‍රතිකාරය?',
+ formula:'NH₃ + Cl₂(excess) → ?',
+ opts:['N₂ + 6HCl','NCl₃ + HCl','NH₄Cl + Cl₂','N₂H₄ + HCl'],
+ ans:0, exp:'<strong>2NH₃ + 3Cl₂ → N₂ + 6HCl</strong>. (excess Cl₂). NH₃ සමඟ excess Cl₂ = N₂ + HCl.'},
+
+// ── P-BLOCK GROUP 16 (pages 15-17) ────────────────────
+{topic:'p-block-16',cat:'p16',catLabel:'16 කාණ්ඩය',
+ q:'H₂O₂ ස්ථාවරතාව ගැන නිවැරදිය?',
+ formula:'H₂O₂ → ?',
+ opts:['අවාරණ දස්ස්ස්ස දෙදෙනෙකු, hv/Δ →H₂O + ½O₂','ශ්‍රේෂ්ඨ ස්ථාවරය','ජලයේ ද්‍රාව්‍ය නෙමේ','Base කිරීමේදී ස්ථාවරය'],
+ ans:0, exp:'<strong>H₂O₂ → H₂O + ½O₂</strong>. hν හෝ Δ හිදී discompose. ජලය වඩා ද්‍රාව්‍ය, ජලය වඩා ආම්ලික.'},
+
+{topic:'p-block-16',cat:'p16',catLabel:'16 කාណ්ඩය',
+ q:'H₂S ගේ ඔක්සිකාරක ගුණය?',
+ formula:'H₂S oxidation',
+ opts:['H₂S → S (H₂S + ශ්‍රේෂ්ඨ oxidant)','H₂S → H₂SO₄ (සෑදෙයි)','H₂S → H₂O','H₂S + MnO₄⁻ → Mn²⁺'],
+ ans:0, exp:'<strong>H₂S ℹ️ −2 → S ℹ️ 0</strong>. H₂S reducing agent — MnO₄⁻, Cr₂O₇²⁻ දෙකම oxidise කරයි.'},
+
+{topic:'p-block-16',cat:'p16',catLabel:'16 කාණ්ඩය',
+ q:'SO₂ ස්ව ශ්‍රේෂ්ඨ ගුණය?',
+ formula:'SO₂ → ?',
+ opts:['SO₂ ane oxidizing agent (+4→0) and reducing agent (+4→+6)','SO₂ = only oxidant','SO₂ = only reductant','SO₂ = neutral'],
+ ans:0, exp:'<strong>SO₂ දෙපස ක්‍රියා කළ හැකිය</strong>: S +4 → S 0 (reduced, SO₂ = oxidising agent) හෝ S +4 → S +6 (oxidised, SO₂ = reducing agent). KMnO₄ + SO₂ → discolour.'},
+
+{topic:'p-block-16',cat:'p16',catLabel:'16 කාණ්ඩය',
+ q:'SO₂ + NaOH ප්‍රතිකාරය?',
+ formula:'SO₂ + NaOH → ?',
+ opts:['Na₂SO₃ + H₂O','NaHSO₃ (excess SO₂ → NaHSO₃)','Na₂SO₄','NaOH + SO₃'],
+ ans:0, exp:'<strong>SO₂ + 2NaOH → Na₂SO₃ + H₂O</strong>. Excess SO₂ → NaHSO₃. CO₂ + NaOH සමාන රටාව.'},
+
+{topic:'p-block-16',cat:'p16',catLabel:'16 කාණ්ඩය',
+ q:'Mg + H₂S ප්‍රතිකාරය?',
+ formula:'Mg + H₂S → ?',
+ opts:['MgS + H₂↑','MgH₂ + S','Mg(SH)₂','Mg + H₂S → X'],
+ ans:0, exp:'<strong>Mg + H₂S → MgS + H₂↑</strong>. S ගොනු ලෝහ H₂S සමඟ sulfide + H₂ ලබා දෙයි.'},
+
+{topic:'p-block-16',cat:'p16',catLabel:'16 කාණ්ඩය',
+ q:'Ozone (O₃) රෙදිය ලෙස?',
+ formula:'O₃ properties',
+ opts:['ශ්‍රේෂ්ඨ ශ්‍රේෂ්ඨ ශ්‍රේෂ්ඨ ශ්‍රේෂ්ඨ oxidising agent','reducing agent','neutral','weak acid'],
+ ans:0, exp:'<strong>O₃ = ශ්‍රේෂ්ඨ oxidising agent</strong> (O → O²⁻ reduction). O₃ ← antarctic ozone hole etc.'},
+
+// ── P-BLOCK GROUP 17 (pages 18) ───────────────────────
+{topic:'p-block-17',cat:'p17',catLabel:'17 කාණ්ඩය',
+ q:'HF vs HCl vs HBr vs HI ස්ස්ස acid strength?',
+ formula:'HF, HCl, HBr, HI',
+ opts:['HF < HCl < HBr < HI (↑ acid)','HF > HI','HF = HI','HCl > HBr'],
+ ans:0, exp:'<strong>Acid strength: HF < HCl < HBr < HI</strong>. ↑ bond length → weaker bond → stronger acid. HF = weakest due to H-bond.'},
+
+{topic:'p-block-17',cat:'p17',catLabel:'17 කාණ්ඩය',
+ q:'Cl₂ + H₂O ප්‍රතිකාරය?',
+ formula:'Cl₂ + H₂O → ?',
+ opts:['HCl + HOCl','Cl₂O + H₂','2HCl + O₂','Cl₂ → X'],
+ ans:0, exp:'<strong>Cl₂ + H₂O → HCl + HOCl</strong>. chlorine water acidic. HOCl = hypochlorous acid (bleach).'},
+
+{topic:'p-block-17',cat:'p17',catLabel:'17 කාණ්ඩය',
+ q:'Cl₂ + 2NaOH (ශීතල) ප්‍රතිකාරය?',
+ formula:'Cl₂ + NaOH(cold) → ?',
+ opts:['NaCl + NaOCl + H₂O','NaCl + Cl₂O','NaClO₃ + NaCl','NaCl + NaCl'],
+ ans:0, exp:'<strong>Cl₂ + 2NaOH(ශීතල) → NaCl + NaOCl + H₂O</strong>. NaOCl = bleach (සිංදල් ශ්‍රේෂ්ඨ ශ්‍රේෂ්ඨ).'},
+
+{topic:'p-block-17',cat:'p17',catLabel:'17 කාණ්ඩය',
+ q:'3Cl₂ + 6NaOH (රත්) ප්‍රතිකාරය?',
+ formula:'Cl₂ + NaOH(hot) → ?',
+ opts:['5NaCl + NaClO₃ + 3H₂O','3NaCl + NaClO₃','6NaCl + 3H₂','NaCl + NaOCl'],
+ ans:0, exp:'<strong>3Cl₂ + 6NaOH(ශ්‍රේෂ්ඨ) → 5NaCl + NaClO₃ + 3H₂O</strong>. NaClO₃ = sodium chlorate. රත් → NaClO₃.'},
+
+{topic:'p-block-17',cat:'p17',catLabel:'17 කාණ්ඩය',
+ q:'Bond strength of halogens?',
+ formula:'F₂, Cl₂, Br₂, I₂',
+ opts:['I-I &lt; F-F &lt; Br-Br &lt; Cl-Cl (correct order)','I-I &lt; Br-Br &lt; Cl-Cl &lt; F-F','F-F &gt; Cl-Cl &gt; Br-Br &gt; I-I','Cl-Cl is weakest'],
+ ans:0, exp:'<strong>I-I &lt; F-F &lt; Br-Br &lt; Cl-Cl</strong> (151 &lt; 155 &lt; 193 &lt; 242 kJ/mol). F-F is anomalously weak due to lone-pair repulsion in the small F atom.'},
+
+{topic:'p-block-17',cat:'p17',catLabel:'17 කාණ්ඩය',
+ q:'NCl₃ + H₂O ප්‍රතිකාරය?',
+ formula:'NCl₃ + H₂O → ?',
+ opts:['NH₃ + HOCl','NHCl₂ + HOCl','N₂ + HCl','NCl₂⁻ + OH⁻'],
+ ans:0, exp:'<strong>NCl₃ + 3H₂O → NH₃ + 3HOCl</strong>. N-Cl hydrolysis → NH₃ + HOCl.'},
+
+{topic:'p-block-17',cat:'p17',catLabel:'17 කාණ්ඩය',
+ q:'PCl₅ + H₂O ප්‍රතිකාරය?',
+ formula:'PCl₅ + H₂O → ?',
+ opts:['H₃PO₄ + 5HCl','H₃PO₃ + HCl','PCl₃ + Cl₂','H₃PO₂ + HCl'],
+ ans:0, exp:'<strong>PCl₅ + 4H₂O → H₃PO₄ + 5HCl</strong>. PCl₅ fully hydrolysis.'},
+
+// ── D-BLOCK (pages 19-23) ─────────────────────────────
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Zn²⁺ + excess NaOH ප්‍රතිකාරය?',
+ formula:'Zn²⁺ + OH⁻ → ?',
+ opts:['[Zn(OH)₄]²⁻ (aq) = ZnO₂²⁻','Zn(OH)₂ ↓ රඳා ගනී','ZnO + H₂O','ZnOH + OH⁻'],
+ ans:0, exp:'<strong>Zn²⁺ + 4OH⁻ → [Zn(OH)₄]²⁻</strong>. ZnO₂²⁻ ලෙසද. Amphoteric Zn.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Zn²⁺ + excess NH₃ ප්‍රතිකාරය?',
+ formula:'Zn²⁺ + NH₃(excess) → ?',
+ opts:['[Zn(NH₃)₄]²⁺ (aq) ද්‍රාව්‍ය','Zn(OH)₂ ↓','ZnN₂ + H₂','ZnNH₃ (X)'],
+ ans:0, exp:'<strong>Zn²⁺ + 4NH₃ → [Zn(NH₃)₄]²⁺</strong>. Zn²⁺ excess NH₃ හිදී ද්‍රාව්‍ය complex.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Cu²⁺ ජල සිව්ව (aqua complex) වර්ණය?',
+ formula:'[Cu(H₂O)₆]²⁺',
+ opts:['ළා නිල් (pale blue)','නිල් (deep blue)','ශ්‍රී ශ්‍රී ශ්‍රේෂ්ඨ','දෙදෙනා orange'],
+ ans:0, exp:'<strong>[Cu(H₂O)₆]²⁺ = ළා නිල්</strong>. Cu complex colours: H₂O→pale blue, NH₃→deep blue.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Cu²⁺ + excess NH₃ ප්‍රතිකාරය?',
+ formula:'Cu²⁺ + NH₃(excess) → ?',
+ opts:['[Cu(NH₃)₄]²⁺ (ගැඹුරු නිල්)','Cu(OH)₂ ↓','CuN₂','CuNH₂OH'],
+ ans:0, exp:'<strong>Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺</strong> (ගැඹුරු නිල් — deep blue). Cu(OH)₂ NH₃ excess හිදී දිය වේ.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Fe²⁺ ජල complex වර්ණය?',
+ formula:'[Fe(H₂O)₆]²⁺',
+ opts:['ළා කොළ (pale green)','රතු','දම් (purple)','නිල්'],
+ ans:0, exp:'<strong>[Fe(H₂O)₆]²⁺ = ළා කොළ</strong>. Fe³⁺ = ළා දම් / කහ-දුඹුරු.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Fe²⁺ + K₃[Fe(CN)₆] ප්‍රතිකාරය?',
+ formula:'Fe²⁺ + K₃[Fe(CN)₆] → ?',
+ opts:['KFe[Fe(CN)₆] ↓ (ගැඹුරු නිල්)','ශ්‍රේෂ්ඨ orange','Fe(CN)₂','ශ්‍රේෂ්ඨ ↓'],
+ ans:0, exp:'<strong>Fe²⁺ + K₃[Fe(CN)₆] → KFe[Fe(CN)₆] ↓ (Prussian blue — ගැඹුරු නිල්)</strong>. Fe²⁺ test.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Fe³⁺ + K₄[Fe(CN)₆] ප්‍රතිකාරය?',
+ formula:'Fe³⁺ + K₄[Fe(CN)₆] → ?',
+ opts:['Fe₄[Fe(CN)₆]₃ ↓ (ගැඹුරු නිල් — Turnbull\'s blue)','ශ්‍රේෂ්ඨ red','FeCN + K','Prussian blue'],
+ ans:0, exp:'<strong>4Fe³⁺ + 3K₄[Fe(CN)₆] → Fe₄[Fe(CN)₆]₃ ↓ (Turnbull\'s blue = deep blue)</strong>. Fe³⁺ test. (Turnbull\'s blue and Prussian blue are now known to be the same compound.)'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'CrO₄²⁻ (chromate) vs Cr₂O₇²⁻ (dichromate) වර්ණ?',
+ formula:'CrO₄²⁻ / Cr₂O₇²⁻',
+ opts:['CrO₄²⁻ = කහ, Cr₂O₇²⁻ = තැඹිලි','CrO₄²⁻ = රතු, Cr₂O₇²⁻ = කොළ','CrO₄²⁻ = නිල්, Cr₂O₇²⁻ = ශ්‍රේෂ්ඨ','CrO₄²⁻ = කොළ, Cr₂O₇²⁻ = දුඹුරු'],
+ ans:0, exp:'<strong>CrO₄²⁻ = කහ, Cr₂O₇²⁻ = තැඹිලි</strong>. 2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'MnO₄⁻ (permanganate) ශ්‍රේෂ්ඨ acidic medium හිදී?',
+ formula:'MnO₄⁻ + H⁺ → ?',
+ opts:['Mn²⁺ (ශ්‍රේෂ්ඨ, ශ්‍රේෂ්ඨ colourless)','MnO₂ (කළු)','MnO₄²⁻','MnO'],
+ ans:0, exp:'<strong>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</strong>. Acidic → Mn²⁺ (ශ්‍රේෂ්ඨ near-colourless). Basic → MnO₂.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Co²⁺ ජල complex [Co(H₂O)₆]²⁺ වර්ණය?',
+ formula:'[Co(H₂O)₆]²⁺',
+ opts:['රෝස (pink)','නිල් (blue)','කොළ','ශ්‍රේෂ්ඨ orange'],
+ ans:0, exp:'<strong>[Co(H₂O)₆]²⁺ = රෝස (pink)</strong>. [CoCl₄]²⁻ = ශ්‍රේෂ්ඨ නිල්. ශ්‍රේෂ්ඨ Co complex.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'Ni²⁺ + NaOH ප්‍රතිකාරය?',
+ formula:'Ni²⁺ + OH⁻ → ?',
+ opts:['Ni(OH)₂ ↓ (කොළ, amphoteric නෙමේ)','[Ni(OH)₄]²⁻','NiO','Ni(OH)₃'],
+ ans:0, exp:'<strong>Ni²⁺ + 2OH⁻ → Ni(OH)₂ ↓ (කොළ)</strong>. Ni scape Cu, Al amphoteric — Ni ශ්‍රේෂ්ඨ නෙමේ. Excess OH⁻ දෙකෙහිම dissolve නෙමේ.'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'V₂O₅ ගේ oxide ස්ව ශ්‍රේෂ්ඨ ගුණය?',
+ formula:'V₂O₅',
+ opts:['ශ්‍රේෂ්ඨ ශ්‍රේෂ්ඨ amphoteric (acid + base සමඟ ක්‍රියා)','acidic only','basic only','neutral'],
+ ans:0, exp:'<strong>V₂O₅ = amphoteric</strong>. VO₂⁺ ශ්‍රේෂ්ඨ (+4). V₂O₅ = H₂SO₄ catalyst (contact process SO₂→SO₃).'},
+
+{topic:'d-block',cat:'dblock',catLabel:'d ගොනුව',
+ q:'d-block ලෝහ ශ්‍රේෂ්ඨ paramagnetic වන්නේ ශ්‍රේෂ්ඨ ශ්‍රේෂ්ඨ?',
+ formula:'d-block properties',
+ opts:['Unpaired d electrons ශ්‍රේෂ්ඨ නිසා','d electrons නොමැති නිසා','f electrons නිසා','s electrons නිසා'],
+ ans:0, exp:'<strong>Unpaired d electrons → paramagnetism</strong>. Mn, Fe ශ්‍රේෂ්ඨ most unpaired e⁻.'},
+];
+
+// FLAME DATA
+const flameData = [
+  {element:'Li',name:'ලිතියම්',colourName:'කිරිමිසන් රතු',hex:'#dc143c',eng:'Crimson'},
+  {element:'Na',name:'සෝඩියම්',colourName:'කහ',hex:'#ffdd00',eng:'Yellow'},
+  {element:'K',name:'පොටෑසියම්',colourName:'ලයිලාක්',hex:'#b47fef',eng:'Lilac'},
+  {element:'Rb',name:'රූබිඩියම්',colourName:'රතු',hex:'#e34234',eng:'Red'},
+  {element:'Cs',name:'සීසියම්',colourName:'නිල්',hex:'#4169e1',eng:'Blue'},
+  {element:'Ca',name:'කැල්සියම්',colourName:'ශ්‍රී ගිනිදැල්-රතු',hex:'#cc4400',eng:'Brick-red'},
+  {element:'Sr',name:'ස්ට්‍රොන්ෂියම්',colourName:'කිරිමිසන්',hex:'#dc143c',eng:'Crimson'},
+  {element:'Ba',name:'බේරියම්',colourName:'ඇපල් කොළ',hex:'#6abf45',eng:'Apple-green'},
+  {element:'Cu',name:'තඹ',colourName:'නිල්-කොළ',hex:'#00a693',eng:'Blue-green'},
+  {element:'Mg',name:'මැග්නීසියම්',colourName:'දීප්තිමත් සුදු',hex:'#f0f0ff',eng:'Brilliant white'},
+];
+
+const allColours = [
+  {name:'කිරිමිසන් රතු',hex:'#dc143c',eng:'Crimson'},
+  {name:'කහ',hex:'#ffdd00',eng:'Yellow'},
+  {name:'ලයිලාක්',hex:'#b47fef',eng:'Lilac'},
+  {name:'රතු',hex:'#e34234',eng:'Red'},
+  {name:'නිල්',hex:'#4169e1',eng:'Blue'},
+  {name:'ශ්‍රී ගිනිදැල්-රතු',hex:'#cc4400',eng:'Brick-red'},
+  {name:'ඇපල් කොළ',hex:'#6abf45',eng:'Apple-green'},
+  {name:'නිල්-කොළ',hex:'#00a693',eng:'Blue-green'},
+  {name:'දීප්තිමත් සුදු',hex:'#f0f0ff',eng:'White'},
+  {name:'නාරිංජ',hex:'#ff6600',eng:'Orange'},
+];
+
+const oxideTables = {
+  groupI:{
+    title:'I කාණ්ඩය — O₂ සමඟ ප්‍රතිකාරය (ප්‍රධාන)',
+    headers:['ලෝහ','O²⁻ ඔක්සයිඩ','O₂²⁻ පෙරොක්සයිඩ','O₂⁻ සූපර්ඔක්සයිඩ'],
+    rows:[
+      {metal:'Li',answers:['✓','✗','✗']},
+      {metal:'Na',answers:['✓','✓','✗']},
+      {metal:'K',answers:['✓','✓','✓']},
+      {metal:'Rb',answers:['✓','✓','✓']},
+      {metal:'Cs',answers:['✓','✓','✓']},
+    ]
+  },
+  solubility:{
+    title:'II කාණ්ඩය — ද්‍රාව්‍යතා (✓=ද්‍රාව්‍ය ½=අර්ධ ✗=අද්‍රාව්‍ය)',
+    headers:['ලෝහ','OH⁻','SO₄²⁻','SO₃²⁻','CrO₄²⁻'],
+    rows:[
+      {metal:'Mg',answers:['✗','✓','½','✓']},
+      {metal:'Ca',answers:['½','½','✓','✓']},
+      {metal:'Sr',answers:['✓','✗','½','½']},
+      {metal:'Ba',answers:['✓','✗','✗','✗']},
+    ]
+  },
+  dblock:{
+    title:'d ගොනු ions — ජල complex වර්ණ',
+    headers:['Ion','[M(H₂O)₆] වර්ණය','[M(NH₃)ₙ]ⁿ⁺','[MCl₄]ⁿ⁻'],
+    rows:[
+      {metal:'Cu²⁺',answers:['ළා නිල්','ගැඹුරු නිල්','කහ-කොළ']},
+      {metal:'Fe²⁺',answers:['ළා කොළ','—','✗']},
+      {metal:'Fe³⁺',answers:['ළා දම්','—','✗']},
+      {metal:'Co²⁺',answers:['රෝස','✗','ශ්‍රේෂ්ඨ නිල්']},
+      {metal:'Ni²⁺',answers:['ළා කොළ','ළා නිල්','✗']},
+      {metal:'Mn²⁺',answers:['ළා රෝස','—','—']},
+      {metal:'Cr³⁺',answers:['ශ්‍රී දම්','—','නිල්']},
+    ]
+  }
+};
+
+// ======================================================
+// STATE
+// ======================================================
+let score=0,streak=0,lives=3;
+let answered=false;
+let currentMode=null;
+let shuffled=[],currentQ=0;
+let timerInterval=null,timeLeft=0;
+let flameShuffled=[],currentFlame=0;
+let tableAnswers={};
+let currentTableKey='groupI';
+let activeFilter='all';
+let bossMode=false;
+
+// ======================================================
+// FILTER
+// ======================================================
+function setFilter(topic) {
+  activeFilter = topic;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector(`[data-topic="${topic}"]`).classList.add('active');
+  updateQuizCount();
+}
+
+function getFilteredQuestions() {
+  if (activeFilter === 'all') return ALL_QUESTIONS;
+  return ALL_QUESTIONS.filter(q => q.topic === activeFilter);
+}
+
+function updateQuizCount() {
+  const n = getFilteredQuestions().length;
+  document.getElementById('quizCountTag').textContent = `⏱ Timed · 30s · ${n} Qs`;
+}
+
+window.addEventListener('DOMContentLoaded', () => { updateStats(); updateQuizCount(); });
+
+// ======================================================
+// UTILS
+// ======================================================
+function updateStats() {
+  document.getElementById('scoreEl').textContent = score;
+  document.getElementById('streakEl').textContent = streak;
+  document.querySelectorAll('.heart').forEach((h,i) => h.classList.toggle('lost', i >= lives));
+  const combo = document.getElementById('comboBadge');
+  const ct = document.getElementById('comboText');
+  if (streak >= 6) { combo.classList.add('show'); ct.textContent='3× Combo 🔥'; combo.style.borderColor='#ff5c5c'; combo.style.color='#ff5c5c'; }
+  else if (streak >= 3) { combo.classList.add('show'); ct.textContent='2× Combo ⚡'; combo.style.borderColor=''; combo.style.color=''; }
+  else { combo.classList.remove('show'); }
+}
+
+function toast(msg, type='good') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast ${type} up`;
+  clearTimeout(t._t); t._t = setTimeout(() => { t.className = 'toast'; }, 2200);
+}
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function showMenu() {
+  clearTimer();
+  document.getElementById('filterSection').style.display = 'block';
+  document.getElementById('modeSelector').style.display = 'grid';
+  const ga = document.getElementById('gameArea');
+  ga.classList.remove('show'); ga.innerHTML = ''; currentMode = null;
+  bossMode = false;
+}
+
+function startMode(mode) {
+  currentMode = mode;
+  bossMode = (mode === 'boss');
+  document.getElementById('filterSection').style.display = 'none';
+  document.getElementById('modeSelector').style.display = 'none';
+  const ga = document.getElementById('gameArea');
+  ga.classList.remove('show'); ga.innerHTML = '';
+  void ga.offsetWidth; ga.classList.add('show');
+
+  if (mode === 'quiz' || mode === 'boss') {
+    const pool = bossMode ? shuffle(ALL_QUESTIONS).slice(0,20) : shuffle(getFilteredQuestions());
+    shuffled = pool; currentQ = 0; answered = false;
+    renderQuestion();
+  } else if (mode === 'flame') {
+    flameShuffled = shuffle(flameData); currentFlame = 0; renderFlame();
+  } else if (mode === 'table') {
+    tableAnswers = {}; currentTableKey = 'groupI'; renderTable();
+  }
+}
+
+// ======================================================
+// TIMER
+// ======================================================
+function startTimer(seconds, onTick, onExpire) {
+  clearTimer(); timeLeft = seconds; onTick(timeLeft, seconds);
+  timerInterval = setInterval(() => {
+    timeLeft--; onTick(timeLeft, seconds);
+    if (timeLeft <= 0) { clearTimer(); onExpire(); }
+  }, 1000);
+}
+function clearTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+function setRing(timeLeft, total) {
+  const ring = document.getElementById('timerRing');
+  const num  = document.getElementById('timerNum');
+  if (!ring || !num) return;
+  const pct = timeLeft / total;
+  ring.style.strokeDashoffset = 188.5 * (1 - pct);
+  num.textContent = timeLeft;
+  const isDanger = pct < 0.2, isWarn = pct < 0.4 && !isDanger;
+  ring.className = `timer-ring ${isDanger ? 'danger' : isWarn ? 'warn' : ''}`;
+  num.className  = `timer-num  ${isDanger ? 'danger' : isWarn ? 'warn' : ''}`;
+}
+
+// ======================================================
+// QUIZ MODE
+// ======================================================
+const catMap = {
+  oxide:'cat-oxide',reaction:'cat-reaction',flame:'cat-flame',
+  solubility:'cat-solubility',thermal:'cat-thermal',amphoteric:'cat-amphoteric',
+  anion:'cat-anion',p13:'cat-p13',p14:'cat-p14',p15:'cat-p15',
+  p16:'cat-p16',p17:'cat-p17',dblock:'cat-dblock'
+};
+const letters = ['A','B','C','D'];
+
+function renderQuestion() {
+  if (currentQ >= shuffled.length) { renderResult(); return; }
+  answered = false;
+  const q = shuffled[currentQ];
+  const ga = document.getElementById('gameArea');
+  const isBoss = bossMode;
+
+  ga.innerHTML = `
+    ${isBoss ? `<div class="boss-banner"><div class="boss-title">👹 Boss Fight</div><div class="boss-sub">No hints · All topics · Survive 20 Qs</div></div>` : ''}
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" style="width:${(currentQ/shuffled.length)*100}%"></div></div>
+      <span class="progress-label">${currentQ+1}/${shuffled.length}</span>
+    </div>
+    <div class="timer-row">
+      <div class="timer-wrap">
+        <svg class="timer-svg" width="72" height="72" viewBox="0 0 72 72">
+          <circle class="timer-track" cx="36" cy="36" r="30"/>
+          <circle class="timer-ring" id="timerRing" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-num" id="timerNum">30</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-cat ${catMap[q.cat]||'cat-reaction'}">${q.catLabel}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${q.formula ? `<div class="q-formula">${q.formula}</div>` : ''}
+      <div class="options-grid">
+        ${q.opts.map((o,i) => `
+          <button class="opt" id="opt${i}" onclick="pickOpt(${i})">
+            <span class="opt-key">${letters[i]}</span>${o}
+          </button>`).join('')}
+      </div>
+      ${!isBoss ? `<div class="explanation" id="exp">${q.exp}</div>` : ''}
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="showMenu()">← ආපසු</button>
+      <button class="btn btn-gold" id="nextBtn" style="display:none" onclick="nextQ()">ඊළඟ →</button>
+    </div>`;
+
+  startTimer(30, setRing, () => timeExpired());
+}
+
+function pickOpt(idx) {
+  if (answered) return;
+  answered = true; clearTimer();
+  const q = shuffled[currentQ];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach(b => b.disabled = true);
+
+  if (idx === q.ans) {
+    opts[idx].classList.add('correct');
+    const mult = streak >= 6 ? 3 : streak >= 3 ? 2 : 1;
+    const pts = 10 * mult;
+    score += pts; streak++;
+    toast(mult > 1 ? `🔥 ${streak} streak! +${pts} (${mult}×)` : '✅ නිවැරදිය! +10', 'good');
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    lives = Math.max(0, lives - 1); streak = 0;
+    toast('❌ වැරදිය!', 'bad');
+  }
+
+  const expEl = document.getElementById('exp');
+  if (expEl) expEl.classList.add('show');
+  document.getElementById('nextBtn').style.display = 'inline-flex';
+  updateStats();
+}
+
+function timeExpired() {
+  if (answered) return;
+  answered = true;
+  const q = shuffled[currentQ];
+  const opts = document.querySelectorAll('.opt');
+  opts.forEach(b => b.disabled = true);
+  opts[q.ans].classList.add('correct');
+  lives = Math.max(0, lives - 1); streak = 0;
+  toast('⏰ කාලය ඉකුත් විය!', 'bad');
+  const expEl = document.getElementById('exp');
+  if (expEl) expEl.classList.add('show');
+  document.getElementById('nextBtn').style.display = 'inline-flex';
+  updateStats();
+}
+
+function nextQ() {
+  currentQ++;
+  const ga = document.getElementById('gameArea');
+  ga.classList.remove('show'); void ga.offsetWidth; ga.classList.add('show');
+  renderQuestion();
+}
+
+function renderResult() {
+  clearTimer();
+  const maxScore = shuffled.length * 10;
+  const pct = Math.round((score / maxScore) * 100);
+  const grade = pct>=90?'A+':pct>=75?'A':pct>=60?'B':pct>=45?'C':'D';
+  const stars = pct>=90?'⭐⭐⭐':pct>=60?'⭐⭐':'⭐';
+  const msg = pct>=90?'විශිෂ්ට! Chemistry Guru!':pct>=75?'ඉතා හොඳ!':pct>=60?'හොඳ ප්‍රතිඵලය':'නැවත ඉගෙනීමට යයි';
+
+  document.getElementById('gameArea').innerHTML = `
+    <div class="result-screen">
+      <div class="result-grade">${grade}</div>
+      <div class="result-stars">${stars}</div>
+      <div class="result-label">${msg}</div>
+      <div class="result-grid">
+        <div class="rg-item"><div class="rg-val" style="color:var(--gold)">${score}</div><div class="rg-lbl">ලකුණු</div></div>
+        <div class="rg-item"><div class="rg-val" style="color:var(--cyan)">${pct}%</div><div class="rg-lbl">නිරවද්‍යතා</div></div>
+        <div class="rg-item"><div class="rg-val" style="color:var(--orange)">${streak}</div><div class="rg-lbl">Streak</div></div>
+        <div class="rg-item"><div class="rg-val" style="color:var(--green)">${lives}</div><div class="rg-lbl">ජීවිත ශේෂ</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn btn-gold" onclick="restartQuiz()">🔄 නැවත</button>
+        <button class="btn btn-ghost" onclick="showMenu()">🏠 Menu</button>
+      </div>
+    </div>`;
+}
+
+function restartQuiz() {
+  lives=3; score=0; streak=0; updateStats();
+  startMode(bossMode ? 'boss' : 'quiz');
+}
+
+// ======================================================
+// FLAME MODE
+// ======================================================
+function getFlameOptions(correctHex) {
+  const correct = allColours.find(c => c.hex === correctHex) || allColours[0];
+  let pool = shuffle(allColours.filter(c => c.hex !== correctHex)).slice(0,5);
+  return shuffle([correct, ...pool]);
+}
+
+function renderFlame() {
+  if (currentFlame >= flameShuffled.length) { renderFlameResult(); return; }
+  answered = false;
+  const item = flameShuffled[currentFlame];
+  const opts = getFlameOptions(item.hex);
+  document.getElementById('gameArea').innerHTML = `
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" style="width:${(currentFlame/flameShuffled.length)*100}%"></div></div>
+      <span class="progress-label">${currentFlame+1}/${flameShuffled.length}</span>
+    </div>
+    <div class="timer-row">
+      <div class="timer-wrap">
+        <svg class="timer-svg" width="72" height="72" viewBox="0 0 72 72">
+          <circle class="timer-track" cx="36" cy="36" r="30"/>
+          <circle class="timer-ring" id="timerRing" cx="36" cy="36" r="30" stroke-dasharray="188.5" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-num" id="timerNum">20</div>
+      </div>
+    </div>
+    <div class="flame-card">
+      <span class="flame-element">${item.element}</span>
+      <div class="flame-element-name">${item.name} — flame test</div>
+      <p style="font-size:.88rem;color:var(--muted);margin-bottom:20px">ගිනිදැල් වර්ණය ක්ලික් කරන්න:</p>
+      <div class="colour-grid" id="colourGrid">
+        ${opts.map((c,i) => `
+          <button class="colour-btn" id="cb${i}" onclick="pickColour(${i},'${c.hex}','${item.hex}')" style="--sw-color:${c.hex}">
+            <div class="colour-swatch" style="background:${c.hex};box-shadow:0 0 16px -2px ${c.hex}88;"></div>
+            <span class="colour-name">${c.name}</span>
+          </button>`).join('')}
+      </div>
+      <div class="explanation" id="flameExp" style="margin-top:16px">
+        ✅ <strong>${item.element} → ${item.colourName} (${item.eng})</strong>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="showMenu()">← ආපසු</button>
+      <button class="btn btn-gold" id="flameNext" style="display:none" onclick="nextFlame()">ඊළඟ →</button>
+    </div>`;
+  startTimer(20, setRing, () => { flameTimeExpired(); });
+}
+
+function pickColour(idx, chosenHex, correctHex) {
+  if (answered) return;
+  answered = true; clearTimer();
+  const btns = document.querySelectorAll('.colour-btn');
+  btns.forEach(b => b.disabled = true);
+  const isCorrect = chosenHex === correctHex;
+  document.getElementById(`cb${idx}`).classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    btns.forEach(b => {
+      const sw = b.querySelector('.colour-swatch');
+      if (sw && sw.style.background === correctHex) b.classList.add('correct');
+    });
+  }
+  if (isCorrect) { score += streak >= 3 ? 15 : 10; streak++; toast('✅ නිවැරදිය! +10', 'good'); }
+  else { lives = Math.max(0, lives-1); streak = 0; toast('❌ වැරදිය!', 'bad'); }
+  document.getElementById('flameExp').classList.add('show');
+  document.getElementById('flameNext').style.display = 'inline-flex';
+  updateStats();
+}
+
+function flameTimeExpired() {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.colour-btn').forEach(b => b.disabled = true);
+  lives = Math.max(0, lives-1); streak = 0;
+  toast('⏰ කාලය!', 'bad');
+  const fe = document.getElementById('flameExp');
+  if (fe) fe.classList.add('show');
+  const fn = document.getElementById('flameNext');
+  if (fn) fn.style.display = 'inline-flex';
+  updateStats();
+}
+
+function nextFlame() {
+  currentFlame++;
+  const ga = document.getElementById('gameArea');
+  ga.classList.remove('show'); void ga.offsetWidth; ga.classList.add('show');
+  renderFlame();
+}
+
+function renderFlameResult() {
+  clearTimer();
+  const pct = Math.round((score / (flameShuffled.length * 10)) * 100);
+  const grade = pct>=90?'A+':pct>=75?'A':pct>=60?'B':pct>=45?'C':'D';
+  document.getElementById('gameArea').innerHTML = `
+    <div class="result-screen">
+      <div class="result-grade">${grade}</div>
+      <div class="result-stars">${pct>=80?'⭐⭐⭐':pct>=60?'⭐⭐':'⭐'}</div>
+      <div class="result-label">${pct>=80?'ගිනි වර්ණ ප්‍රවීණ!':'නැවත ඉගෙනීමට යයි'}</div>
+      <div class="result-grid">
+        <div class="rg-item"><div class="rg-val" style="color:var(--gold)">${score}</div><div class="rg-lbl">ලකුණු</div></div>
+        <div class="rg-item"><div class="rg-val" style="color:var(--cyan)">${pct}%</div><div class="rg-lbl">%</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn btn-gold" onclick="lives=3;score=0;streak=0;updateStats();startMode('flame')">🔄 නැවත</button>
+        <button class="btn btn-ghost" onclick="showMenu()">🏠 Menu</button>
+      </div>
+    </div>`;
+}
+
+// ======================================================
+// TABLE MODE
+// ======================================================
+function renderTable() {
+  const ga = document.getElementById('gameArea');
+  const tbl = oxideTables[currentTableKey];
+  let correct=0, total=0;
+  let rows = '';
+  tbl.rows.forEach((row,ri) => {
+    rows += `<tr><td>${row.metal}</td>`;
+    row.answers.forEach((ans,ci) => {
+      total++;
+      const key = `${currentTableKey}-${ri}-${ci}`;
+      const st = tableAnswers[key];
+      if (st === 'correct') correct++;
+      let cls = st === 'correct' ? 'correct' : st === 'wrong' ? 'wrong' : st === 'revealed' ? 'revealed' : '';
+      let shown = st ? (st === 'wrong' ? '?' : ans) : '?';
+      rows += `<td><button class="cell-btn ${cls}" onclick="cellClick(${ri},${ci})" ${st ? 'disabled' : ''}>${shown}</button></td>`;
+    });
+    rows += '</tr>';
+  });
+
+  ga.innerHTML = `
+    <div class="table-intro">
+      <h3>📊 ${tbl.title}</h3>
+      <p>ගොළු සෛලය ක්ලික් → input කරන්න. ✅ ${correct}/${total} නිවැරදිය.</p>
+    </div>
+    <div class="table-tabs">
+      <button class="table-tab ${currentTableKey==='groupI'?'active':''}" onclick="switchTable('groupI')">I කාණ්ඩ ඔක්සයිඩ</button>
+      <button class="table-tab ${currentTableKey==='solubility'?'active':''}" onclick="switchTable('solubility')">II ද්‍රාව්‍යතා</button>
+      <button class="table-tab ${currentTableKey==='dblock'?'active':''}" onclick="switchTable('dblock')">d ගොනු වර්ණ</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>${tbl.headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="showMenu()">← ආපසු</button>
+      <button class="btn btn-green" onclick="revealAll()">🔍 සියල්ල</button>
+    </div>`;
+}
+
+function switchTable(key) { currentTableKey = key; renderTable(); }
+
+function cellClick(ri, ci) {
+  const tbl = oxideTables[currentTableKey];
+  const ans = tbl.rows[ri].answers[ci];
+  const key = `${currentTableKey}-${ri}-${ci}`;
+  if (tableAnswers[key]) return;
+  const opts = ['✓','½','✗'].filter(o => ans === o || true).join(' / ');
+  const v = (prompt(`${tbl.rows[ri].metal} — ${tbl.headers[ci+1]}\n\nTipe: ✓ oba v | ✗ oba x | ½\n(Answer: ?)`)||'').trim();
+  if (!v) return;
+  const isOk = v === ans || (v.toLowerCase()==='v'&&ans==='✓') || (v.toLowerCase()==='x'&&ans==='✗');
+  tableAnswers[key] = isOk ? 'correct' : 'wrong';
+  if (isOk) { score+=5; streak++; toast('✅ නිවැරදිය! +5','good'); }
+  else { lives=Math.max(0,lives-1); streak=0; toast(`❌ නිවැරදිය: ${ans}`,'bad'); }
+  updateStats(); renderTable();
+}
+
+function revealAll() {
+  const tbl = oxideTables[currentTableKey];
+  tbl.rows.forEach((row,ri) => row.answers.forEach((_,ci) => {
+    const key = `${currentTableKey}-${ri}-${ci}`;
+    if (!tableAnswers[key]) tableAnswers[key] = 'revealed';
+  }));
+  renderTable(); toast('📌 හෙළිදරව්!', 'info');
+}
+</script>
+</body>
+</html>
